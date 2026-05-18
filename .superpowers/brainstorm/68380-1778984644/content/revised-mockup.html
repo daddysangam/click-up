@@ -1,0 +1,661 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>InboxAgency — Email Marketing</title>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#0F172A;--bg-deep:#07101E;--bg-card:#1E293B;--bg-card2:#162032;
+  --border:#1E3A52;--em:#10B981;--em-dark:#064E3B;--em-dim:rgba(16,185,129,.15);
+  --em-glow:rgba(16,185,129,.25);--text:#F1F5F9;--muted:#94A3B8;--dim:#4B6280;
+}
+html{scroll-behavior:smooth}
+body{background:var(--bg-deep);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',system-ui,sans-serif;overflow-x:hidden;line-height:1.6}
+
+/* ── NAVBAR ── */
+.nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:18px 48px;display:flex;justify-content:space-between;align-items:center;background:rgba(7,16,30,.85);backdrop-filter:blur(12px);border-bottom:1px solid rgba(255,255,255,.04)}
+.nav-logo{color:var(--em);font-weight:800;font-size:1.1rem;letter-spacing:-.5px;cursor:pointer}
+.nav-links{display:flex;gap:28px;align-items:center}
+.nav-links a{color:var(--muted);text-decoration:none;font-size:.88rem;transition:color .2s;cursor:pointer}
+.nav-links a:hover{color:var(--text)}
+.nav-cta{background:var(--em);color:#0a1a0f;padding:9px 20px;border-radius:8px;font-weight:700;font-size:.85rem;cursor:pointer;transition:opacity .2s;border:none}
+.nav-cta:hover{opacity:.88}
+
+/* ── STICKY REVENUE BADGE ── */
+.rev-badge{position:fixed;top:80px;right:32px;z-index:99;background:rgba(14,26,43,.92);border:1px solid var(--border);border-radius:14px;padding:14px 18px;min-width:190px;backdrop-filter:blur(12px);box-shadow:0 8px 32px rgba(0,0,0,.5);transition:transform .3s}
+.rev-badge-label{font-size:.65rem;font-weight:700;letter-spacing:.1em;color:var(--em);text-transform:uppercase;margin-bottom:4px}
+.rev-badge-value{font-size:1.35rem;font-weight:800;color:var(--text);letter-spacing:-.5px}
+.rev-badge-sub{font-size:.72rem;color:var(--dim);margin-top:3px}
+.rev-badge-bar{height:3px;background:var(--bg-card);border-radius:99px;margin-top:10px;overflow:hidden}
+.rev-badge-fill{height:100%;background:linear-gradient(90deg,var(--em-dark),var(--em));border-radius:99px;width:0%;transition:width 1.2s cubic-bezier(.22,.68,0,1.2)}
+
+/* ── SECTIONS ── */
+section{position:relative;overflow:hidden}
+
+/* ── HERO ── */
+#hero{min-height:100vh;display:flex;align-items:center;padding:120px 48px 80px;background:radial-gradient(ellipse 80% 60% at 50% 0%,rgba(16,185,129,.08) 0%,transparent 70%),linear-gradient(180deg,var(--bg-deep) 0%,var(--bg) 100%)}
+.hero-inner{max-width:620px;position:relative;z-index:2}
+.hero-badge{display:inline-flex;align-items:center;gap:8px;background:var(--em-dim);border:1px solid rgba(16,185,129,.3);color:var(--em);padding:6px 14px;border-radius:99px;font-size:.72rem;font-weight:700;letter-spacing:.08em;margin-bottom:28px;text-transform:uppercase}
+.hero-badge::before{content:'';width:6px;height:6px;background:var(--em);border-radius:50%;animation:pulse-dot 2s infinite}
+@keyframes pulse-dot{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.5;transform:scale(1.4)}}
+.hero-h1{font-size:clamp(2rem,4vw,3rem);font-weight:900;line-height:1.1;letter-spacing:-1.5px;margin-bottom:20px}
+.hero-h1 span{color:var(--em)}
+.hero-sub{color:var(--muted);font-size:1rem;max-width:480px;margin-bottom:36px;line-height:1.7}
+.hero-btns{display:flex;gap:12px;flex-wrap:wrap}
+.btn-primary{background:var(--em);color:#081a10;padding:14px 26px;border-radius:9px;font-weight:700;font-size:.9rem;cursor:pointer;border:none;transition:box-shadow .2s,transform .15s}
+.btn-primary:hover{box-shadow:0 0 32px var(--em-glow);transform:translateY(-1px)}
+.btn-ghost{background:transparent;color:var(--muted);padding:14px 26px;border-radius:9px;font-weight:600;font-size:.9rem;cursor:pointer;border:1px solid var(--border);transition:border-color .2s,color .2s}
+.btn-ghost:hover{border-color:var(--em);color:var(--text)}
+
+/* ── FLOATING CARDS ── */
+.floaters{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.fc{position:absolute;background:var(--bg-card);border:1px solid var(--border);border-radius:12px;padding:14px 16px;box-shadow:0 24px 60px rgba(0,0,0,.55),0 0 0 1px rgba(255,255,255,.03);transform-style:preserve-3d;will-change:transform}
+.fc-1{width:210px;top:18%;right:8%;animation:float1 7s ease-in-out infinite}
+.fc-2{width:180px;top:42%;right:18%;animation:float2 9s ease-in-out infinite}
+.fc-3{width:160px;top:65%;right:6%;animation:float3 6s ease-in-out infinite}
+@keyframes float1{0%,100%{transform:translateY(0) rotateX(6deg) rotateY(-8deg) rotateZ(-1deg)}50%{transform:translateY(-18px) rotateX(-4deg) rotateY(6deg) rotateZ(1deg)}}
+@keyframes float2{0%,100%{transform:translateY(0) rotateX(-5deg) rotateY(10deg) rotateZ(2deg)}50%{transform:translateY(-14px) rotateX(7deg) rotateY(-8deg) rotateZ(-1deg)}}
+@keyframes float3{0%,100%{transform:translateY(0) rotateX(4deg) rotateY(-6deg)}50%{transform:translateY(-22px) rotateX(-3deg) rotateY(5deg)}}
+.fc-label{font-size:.65rem;font-weight:700;letter-spacing:.08em;color:var(--em);text-transform:uppercase;margin-bottom:8px}
+.fc-title{font-size:.8rem;font-weight:600;color:var(--text);margin-bottom:4px}
+.fc-val{font-size:1.1rem;font-weight:800;color:var(--em)}
+.fc-sub{font-size:.7rem;color:var(--dim);margin-top:2px}
+.fc-bar-row{display:flex;gap:3px;margin-top:8px}
+.fc-bar{height:28px;border-radius:4px;background:var(--em-dim);flex:1}
+.fc-bar.lit{background:var(--em);opacity:.85}
+.fc-open{display:flex;justify-content:space-between;align-items:baseline;margin-top:6px}
+.fc-stat{text-align:center}
+.fc-stat-val{font-size:.9rem;font-weight:700;color:var(--text)}
+.fc-stat-lbl{font-size:.62rem;color:var(--dim)}
+
+/* ── REVEAL QUOTE ── */
+#reveal{padding:80px 48px;text-align:center;background:radial-gradient(ellipse 60% 80% at 50% 50%,rgba(16,185,129,.06) 0%,transparent 70%)}
+.reveal-quote{font-size:clamp(1.2rem,2.5vw,1.65rem);font-weight:700;max-width:700px;margin:0 auto;line-height:1.4;color:var(--muted)}
+.reveal-quote em{color:var(--em);font-style:normal}
+
+/* ── SERVICES ── */
+#services{padding:90px 48px;background:linear-gradient(180deg,var(--bg) 0%,rgba(6,78,59,.08) 50%,var(--bg) 100%)}
+.section-eyebrow{font-size:.7rem;font-weight:700;letter-spacing:.12em;color:var(--em);text-transform:uppercase;margin-bottom:12px}
+.section-title{font-size:clamp(1.5rem,2.8vw,2.1rem);font-weight:800;letter-spacing:-.5px;margin-bottom:16px}
+.section-sub{color:var(--muted);font-size:.95rem;max-width:500px;margin-bottom:52px;line-height:1.6}
+.services-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
+.svc-card{background:linear-gradient(135deg,var(--bg-card) 0%,var(--bg-card2) 100%);border:1px solid var(--border);border-radius:14px;padding:26px;transition:transform .25s,box-shadow .25s,border-color .25s;cursor:default;position:relative;overflow:hidden}
+.svc-card::before{content:'';position:absolute;inset:0;background:radial-gradient(circle at 80% 20%,var(--em-dim) 0%,transparent 60%);opacity:0;transition:opacity .3s}
+.svc-card:hover{transform:translateY(-4px);box-shadow:0 20px 50px rgba(0,0,0,.4),0 0 0 1px rgba(16,185,129,.15);border-color:rgba(16,185,129,.3)}
+.svc-card:hover::before{opacity:1}
+.svc-icon{font-size:1.6rem;margin-bottom:14px;filter:drop-shadow(0 0 6px var(--em-glow))}
+.svc-name{font-size:.95rem;font-weight:700;margin-bottom:7px}
+.svc-desc{font-size:.8rem;color:var(--dim);line-height:1.5}
+
+/* floating nodes behind services */
+.node-bg{position:absolute;inset:0;pointer-events:none;overflow:hidden;opacity:.4}
+.node{position:absolute;width:10px;height:10px;background:var(--em);border-radius:50%;box-shadow:0 0 10px var(--em-glow)}
+.node-line{position:absolute;height:1px;background:linear-gradient(90deg,transparent,var(--em),transparent);transform-origin:left center}
+.node-1{top:15%;left:65%;animation:nfloat 8s ease-in-out infinite}
+.node-2{top:55%;left:72%;animation:nfloat 6s ease-in-out infinite .5s}
+.node-3{top:30%;left:80%;animation:nfloat 10s ease-in-out infinite 1s}
+.node-4{top:70%;left:60%;animation:nfloat 7s ease-in-out infinite 2s}
+@keyframes nfloat{0%,100%{transform:translate(0,0)}33%{transform:translate(8px,-12px)}66%{transform:translate(-6px,8px)}}
+
+/* ── WHY US ── */
+#why{padding:90px 48px;background:radial-gradient(ellipse 100% 60% at 50% 100%,rgba(16,185,129,.05) 0%,transparent 70%)}
+.why-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:20px}
+.why-card{padding:28px;text-align:center;border-radius:16px;background:rgba(255,255,255,.02);border:1px solid var(--border);transition:background .3s,border-color .3s}
+.why-card:hover{background:var(--em-dim);border-color:rgba(16,185,129,.3)}
+.why-icon{width:52px;height:52px;background:var(--em-dim);border:1px solid rgba(16,185,129,.25);border-radius:12px;margin:0 auto 16px;display:flex;align-items:center;justify-content:center;font-size:1.4rem}
+.why-name{font-size:.95rem;font-weight:700;margin-bottom:8px}
+.why-desc{font-size:.8rem;color:var(--dim);line-height:1.55}
+
+/* ── KLAVIYO DASHBOARD ── */
+#klaviyo{padding:90px 48px;background:radial-gradient(ellipse 80% 70% at 50% 50%,rgba(16,185,129,.07) 0%,transparent 70%)}
+.dash-shell{background:var(--bg-card2);border:1px solid var(--border);border-radius:20px;overflow:hidden;box-shadow:0 40px 100px rgba(0,0,0,.6),0 0 0 1px rgba(16,185,129,.08)}
+.dash-topbar{background:rgba(7,16,30,.9);padding:14px 24px;display:flex;align-items:center;gap:12px;border-bottom:1px solid var(--border)}
+.dot{width:10px;height:10px;border-radius:50%}
+.dot-r{background:#FF5F56}.dot-y{background:#FFBD2E}.dot-g{background:#27C93F}
+.dash-url{flex:1;background:rgba(255,255,255,.05);border-radius:6px;padding:5px 12px;font-size:.72rem;color:var(--dim);margin:0 16px}
+.dash-body{display:grid;grid-template-columns:200px 1fr;min-height:480px}
+.dash-sidebar{background:rgba(7,16,30,.6);padding:20px 0;border-right:1px solid var(--border)}
+.ds-item{padding:9px 20px;font-size:.8rem;color:var(--dim);cursor:pointer;display:flex;align-items:center;gap:10px;transition:background .2s,color .2s}
+.ds-item:hover,.ds-item.active{background:var(--em-dim);color:var(--text)}
+.ds-item.active{border-left:2px solid var(--em)}
+.ds-item span{font-size:.95rem}
+.dash-main{padding:28px;overflow-y:auto}
+.dash-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:24px}
+.dash-title{font-size:1rem;font-weight:700}
+.dash-period{font-size:.72rem;color:var(--dim);background:var(--bg-card);padding:5px 12px;border-radius:6px;border:1px solid var(--border)}
+.metrics-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:24px}
+.metric-card{background:var(--bg-card);border:1px solid var(--border);border-radius:12px;padding:16px}
+.metric-label{font-size:.68rem;font-weight:700;letter-spacing:.06em;color:var(--dim);text-transform:uppercase;margin-bottom:6px}
+.metric-value{font-size:1.25rem;font-weight:800;color:var(--text)}
+.metric-change{font-size:.7rem;margin-top:4px}
+.metric-change.up{color:var(--em)}
+.metric-change.down{color:#F87171}
+.chart-area{background:var(--bg-card);border:1px solid var(--border);border-radius:12px;padding:18px;margin-bottom:20px}
+.chart-title{font-size:.78rem;font-weight:700;margin-bottom:14px;color:var(--muted)}
+.chart-svg{width:100%;height:90px}
+.recent-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+.recent-title{font-size:.78rem;font-weight:700;color:var(--muted)}
+.recent-all{font-size:.7rem;color:var(--em);cursor:pointer}
+.campaign-row{display:flex;justify-content:space-between;align-items:center;padding:10px 12px;background:var(--bg-card);border-radius:8px;margin-bottom:6px;border:1px solid var(--border)}
+.camp-name{font-size:.78rem;font-weight:600}
+.camp-meta{font-size:.7rem;color:var(--dim)}
+.camp-stats{display:flex;gap:14px;text-align:right}
+.camp-stat-val{font-size:.78rem;font-weight:700;color:var(--text)}
+.camp-stat-lbl{font-size:.62rem;color:var(--dim)}
+
+/* flow preview */
+.flow-area{margin-top:20px}
+.flow-title{font-size:.78rem;font-weight:700;color:var(--muted);margin-bottom:14px}
+.flow-nodes{display:flex;align-items:center;gap:0;flex-wrap:nowrap;overflow-x:auto}
+.flow-node{display:flex;flex-direction:column;align-items:center;flex-shrink:0}
+.fn-circle{width:52px;height:52px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.1rem;border:1.5px solid var(--border);background:var(--bg-card);position:relative}
+.fn-circle.trigger{background:var(--em-dim);border-color:rgba(16,185,129,.5)}
+.fn-circle.action{background:rgba(96,165,250,.1);border-color:rgba(96,165,250,.3)}
+.fn-circle.condition{background:rgba(251,191,36,.1);border-color:rgba(251,191,36,.3)}
+.fn-label{font-size:.62rem;color:var(--dim);margin-top:5px;text-align:center;max-width:64px}
+.fn-active-dot{position:absolute;top:2px;right:2px;width:8px;height:8px;background:var(--em);border-radius:50%;border:1.5px solid var(--bg-card);animation:pulse-dot 2s infinite}
+.flow-arrow{color:var(--dim);font-size:.9rem;margin:0 4px;flex-shrink:0;margin-bottom:20px}
+
+/* ── PROCESS ── */
+#process{padding:90px 48px}
+.process-steps{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;position:relative;margin-top:52px}
+.process-steps::before{content:'';position:absolute;top:28px;left:12.5%;right:12.5%;height:1px;background:linear-gradient(90deg,var(--em),rgba(16,185,129,.1));z-index:0}
+.proc-step{text-align:center;position:relative;z-index:1}
+.proc-num{width:56px;height:56px;border-radius:50%;margin:0 auto 16px;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:.9rem;border:1.5px solid}
+.proc-num.n1{background:var(--em);color:#081a10;border-color:var(--em);box-shadow:0 0 24px var(--em-glow)}
+.proc-num.n2,.proc-num.n3,.proc-num.n4{background:var(--bg-card);color:var(--text);border-color:var(--border)}
+.proc-title{font-size:.95rem;font-weight:700;margin-bottom:7px}
+.proc-desc{font-size:.78rem;color:var(--dim);line-height:1.5}
+
+/* ── BOOKING ── */
+#booking{padding:100px 48px;text-align:center;background:radial-gradient(ellipse 70% 80% at 50% 50%,rgba(6,78,59,.35) 0%,transparent 70%)}
+.booking-inner{max-width:600px;margin:0 auto}
+.booking-eyebrow{font-size:.7rem;font-weight:700;letter-spacing:.12em;color:var(--em);text-transform:uppercase;margin-bottom:16px}
+.booking-h2{font-size:clamp(1.6rem,3vw,2.4rem);font-weight:900;letter-spacing:-1px;margin-bottom:16px}
+.booking-sub{color:var(--muted);font-size:.95rem;margin-bottom:40px;line-height:1.6}
+.booking-embed{background:rgba(255,255,255,.03);border:2px dashed rgba(16,185,129,.25);border-radius:16px;padding:40px;margin-bottom:32px;position:relative}
+.embed-label{position:absolute;top:-11px;left:50%;transform:translateX(-50%);background:var(--bg-deep);padding:2px 12px;font-size:.68rem;color:var(--em);font-weight:700;letter-spacing:.08em;text-transform:uppercase;border:1px solid rgba(16,185,129,.3);border-radius:99px}
+.embed-placeholder{color:var(--dim);font-size:.85rem;line-height:1.7}
+.embed-placeholder code{background:rgba(16,185,129,.1);color:var(--em);padding:2px 7px;border-radius:4px;font-size:.78rem}
+
+/* ── CONTACT ── */
+#contact{padding:90px 48px}
+.contact-wrap{max-width:520px;margin:0 auto}
+.form-group{margin-bottom:16px}
+.form-label{display:block;font-size:.78rem;font-weight:600;color:var(--muted);margin-bottom:7px}
+.form-input{width:100%;background:var(--bg-card);border:1px solid var(--border);border-radius:9px;padding:12px 16px;color:var(--text);font-size:.88rem;outline:none;transition:border-color .2s}
+.form-input:focus{border-color:var(--em)}
+textarea.form-input{min-height:100px;resize:vertical}
+.form-submit{width:100%;background:var(--em);color:#081a10;padding:14px;border-radius:9px;font-weight:700;font-size:.95rem;border:none;cursor:pointer;transition:box-shadow .2s,transform .15s}
+.form-submit:hover{box-shadow:0 0 30px var(--em-glow);transform:translateY(-1px)}
+.success-msg{display:none;text-align:center;padding:32px;background:var(--em-dim);border:1px solid rgba(16,185,129,.3);border-radius:12px}
+.success-msg.show{display:block}
+.success-icon{font-size:2.2rem;margin-bottom:12px}
+.success-title{font-size:1.1rem;font-weight:700;margin-bottom:6px}
+.success-sub{font-size:.85rem;color:var(--muted)}
+
+/* ── FOOTER ── */
+footer{background:var(--bg-deep);padding:32px 48px;display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--border)}
+.footer-logo{color:var(--em);font-weight:800;font-size:.95rem}
+.footer-copy{font-size:.75rem;color:var(--dim)}
+.footer-links{display:flex;gap:20px}
+.footer-links a{font-size:.75rem;color:var(--dim);text-decoration:none;cursor:pointer;transition:color .2s}
+.footer-links a:hover{color:var(--text)}
+
+/* ── ANIMATIONS ── */
+.anim-up{opacity:0;transform:translateY(28px);transition:opacity .7s,transform .7s}
+.anim-up.in-view{opacity:1;transform:translateY(0)}
+.anim-delay-1{transition-delay:.1s}
+.anim-delay-2{transition-delay:.22s}
+.anim-delay-3{transition-delay:.34s}
+.anim-delay-4{transition-delay:.46s}
+
+@media(max-width:768px){
+  .nav{padding:14px 20px}
+  #hero,#services,#why,#klaviyo,#process,#booking,#contact{padding-left:20px;padding-right:20px}
+  .fc-1,.fc-2,.fc-3{display:none}
+  .dash-body{grid-template-columns:1fr}
+  .dash-sidebar{display:none}
+  .metrics-grid{grid-template-columns:repeat(2,1fr)}
+  .process-steps{grid-template-columns:repeat(2,1fr)}
+  .rev-badge{display:none}
+}
+</style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="nav">
+  <div class="nav-logo" onclick="scrollTo('hero')">InboxAgency</div>
+  <div class="nav-links">
+    <a onclick="scrollTo('services')">Services</a>
+    <a onclick="scrollTo('klaviyo')">Dashboard</a>
+    <a onclick="scrollTo('process')">Process</a>
+    <a onclick="scrollTo('contact')">Contact</a>
+    <button class="nav-cta" onclick="scrollTo('booking')">Book a Call</button>
+  </div>
+</nav>
+
+<!-- STICKY REVENUE BADGE -->
+<div class="rev-badge" id="revBadge">
+  <div class="rev-badge-label">Email Revenue</div>
+  <div class="rev-badge-value" id="revValue">$0</div>
+  <div class="rev-badge-sub">attributed to email</div>
+  <div class="rev-badge-bar"><div class="rev-badge-fill" id="revBar"></div></div>
+</div>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="floaters">
+    <!-- Floating card 1: open rate -->
+    <div class="fc fc-1">
+      <div class="fc-label">Campaign</div>
+      <div class="fc-title">Black Friday Drop</div>
+      <div class="fc-val">$12,400</div>
+      <div class="fc-sub">attributed revenue</div>
+      <div class="fc-open">
+        <div class="fc-stat"><div class="fc-stat-val">42.1%</div><div class="fc-stat-lbl">Open Rate</div></div>
+        <div class="fc-stat"><div class="fc-stat-val">6.8%</div><div class="fc-stat-lbl">CTR</div></div>
+        <div class="fc-stat"><div class="fc-stat-val">3.2%</div><div class="fc-stat-lbl">Conv.</div></div>
+      </div>
+    </div>
+    <!-- Floating card 2: bars -->
+    <div class="fc fc-2">
+      <div class="fc-label">Monthly Revenue</div>
+      <div class="fc-bar-row">
+        <div class="fc-bar"></div>
+        <div class="fc-bar lit" style="height:18px"></div>
+        <div class="fc-bar lit" style="height:22px;opacity:.7"></div>
+        <div class="fc-bar lit" style="height:28px"></div>
+        <div class="fc-bar lit" style="height:24px;opacity:.6"></div>
+        <div class="fc-bar lit" style="height:32px"></div>
+      </div>
+    </div>
+    <!-- Floating card 3: flow -->
+    <div class="fc fc-3">
+      <div class="fc-label">Automation Active</div>
+      <div class="fc-title">Welcome Series</div>
+      <div class="fc-val" style="font-size:.85rem;color:var(--muted);font-weight:500;margin-top:4px">4 emails · 890 active</div>
+    </div>
+  </div>
+
+  <div class="hero-inner">
+    <div class="hero-badge">Email Marketing Specialist</div>
+    <h1 class="hero-h1">Email marketing that turns<br><span>subscribers into customers</span></h1>
+    <p class="hero-sub">Strategic campaigns, automated flows, newsletters, and list growth — everything your business needs to build revenue from email.</p>
+    <div class="hero-btns">
+      <button class="btn-primary" onclick="scrollTo('booking')">Book a free consultation</button>
+      <button class="btn-ghost" onclick="scrollTo('services')">See services ↓</button>
+    </div>
+  </div>
+</section>
+
+<!-- REVEAL QUOTE -->
+<section id="reveal" style="padding:80px 48px;text-align:center">
+  <div class="reveal-quote anim-up">
+    <em>The more you understand your email system,</em><br>the more revenue it can unlock.
+  </div>
+  <p style="font-size:.8rem;color:var(--dim);margin-top:20px">Scroll to see what that looks like in practice →</p>
+</section>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="node-bg" aria-hidden="true">
+    <div class="node node-1"></div>
+    <div class="node node-2"></div>
+    <div class="node node-3"></div>
+    <div class="node node-4"></div>
+  </div>
+  <div class="section-eyebrow anim-up">What I do</div>
+  <div class="section-title anim-up anim-delay-1">Services</div>
+  <p class="section-sub anim-up anim-delay-2">From strategy to execution — everything your email program needs to grow.</p>
+  <div class="services-grid">
+    <div class="svc-card anim-up anim-delay-1"><div class="svc-icon">✉️</div><div class="svc-name">Email Campaign Setup</div><div class="svc-desc">Strategy, copy, design coordination, and delivery — from first draft to final send.</div></div>
+    <div class="svc-card anim-up anim-delay-2"><div class="svc-icon">📝</div><div class="svc-name">Newsletter Writing</div><div class="svc-desc">Consistent, readable newsletters your subscribers actually look forward to receiving.</div></div>
+    <div class="svc-card anim-up anim-delay-3"><div class="svc-icon">⚡</div><div class="svc-name">Automation Flows</div><div class="svc-desc">Welcome series, abandoned cart, post-purchase, and win-back sequences that work 24/7.</div></div>
+    <div class="svc-card anim-up anim-delay-4"><div class="svc-icon">📈</div><div class="svc-name">List Growth Strategy</div><div class="svc-desc">Lead magnets, pop-up optimization, and segmentation to grow a list that converts.</div></div>
+    <div class="svc-card anim-up anim-delay-1"><div class="svc-icon">🧪</div><div class="svc-name">A/B Testing & Optimization</div><div class="svc-desc">Subject line tests, send-time experiments, and ongoing performance improvement.</div></div>
+  </div>
+</section>
+
+<!-- WHY US -->
+<section id="why">
+  <div class="section-eyebrow anim-up">Why work with me</div>
+  <div class="section-title anim-up anim-delay-1">What makes this different</div>
+  <div class="why-grid" style="margin-top:40px">
+    <div class="why-card anim-up anim-delay-1"><div class="why-icon">🎯</div><div class="why-name">Strategy first</div><div class="why-desc">No random blasts. Every email has a clear goal tied to your business metrics.</div></div>
+    <div class="why-card anim-up anim-delay-2"><div class="why-icon">💬</div><div class="why-name">Clear communication</div><div class="why-desc">You always know what's being worked on, why, and what comes next.</div></div>
+    <div class="why-card anim-up anim-delay-3"><div class="why-icon">📊</div><div class="why-name">Results you can see</div><div class="why-desc">Regular reporting on opens, clicks, revenue, and list health — not vanity metrics.</div></div>
+    <div class="why-card anim-up anim-delay-4"><div class="why-icon">🔄</div><div class="why-name">Continuous iteration</div><div class="why-desc">Monthly reviews and optimizations so performance compounds over time.</div></div>
+  </div>
+</section>
+
+<!-- KLAVIYO DASHBOARD -->
+<section id="klaviyo">
+  <div class="section-eyebrow anim-up">Your Growth Engine</div>
+  <div class="section-title anim-up anim-delay-1">Your Klaviyo growth engine</div>
+  <p class="section-sub anim-up anim-delay-2">This is what your email dashboard looks like when everything is running right — campaigns firing, flows converting, revenue growing.</p>
+
+  <div class="dash-shell anim-up anim-delay-3">
+    <div class="dash-topbar">
+      <div class="dot dot-r"></div><div class="dot dot-y"></div><div class="dot dot-g"></div>
+      <div class="dash-url">app.emailplatform.com/dashboard</div>
+      <span style="font-size:.72rem;color:var(--dim)">Sample data — not real</span>
+    </div>
+    <div class="dash-body">
+      <div class="dash-sidebar">
+        <div class="ds-item active"><span>📊</span> Overview</div>
+        <div class="ds-item"><span>✉️</span> Campaigns</div>
+        <div class="ds-item"><span>⚡</span> Flows</div>
+        <div class="ds-item"><span>👥</span> Segments</div>
+        <div class="ds-item"><span>📋</span> Lists</div>
+        <div class="ds-item"><span>🔬</span> Analytics</div>
+        <div class="ds-item"><span>⚙️</span> Settings</div>
+      </div>
+      <div class="dash-main">
+        <div class="dash-header">
+          <div class="dash-title">Overview — Last 30 Days</div>
+          <div class="dash-period">Jan 1 – Jan 31, 2025</div>
+        </div>
+
+        <!-- Metrics row 1 -->
+        <div class="metrics-grid">
+          <div class="metric-card">
+            <div class="metric-label">Revenue from Email</div>
+            <div class="metric-value" id="dashRev">$0</div>
+            <div class="metric-change up">↑ 34% vs last month</div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-label">Campaign Revenue</div>
+            <div class="metric-value">$31,200</div>
+            <div class="metric-change up">↑ 18% vs last month</div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-label">Flow Revenue</div>
+            <div class="metric-value">$65,000</div>
+            <div class="metric-change up">↑ 47% vs last month</div>
+          </div>
+        </div>
+
+        <!-- Metrics row 2 -->
+        <div class="metrics-grid">
+          <div class="metric-card">
+            <div class="metric-label">Open Rate</div>
+            <div class="metric-value">28.4%</div>
+            <div class="metric-change up">↑ 2.1% pts</div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-label">Click Rate</div>
+            <div class="metric-value">4.2%</div>
+            <div class="metric-change up">↑ 0.8% pts</div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-label">Conversion Rate</div>
+            <div class="metric-value">3.1%</div>
+            <div class="metric-change up">↑ 0.4% pts</div>
+          </div>
+        </div>
+
+        <!-- Mini chart -->
+        <div class="chart-area">
+          <div class="chart-title">Revenue attributed to email (last 30 days)</div>
+          <svg class="chart-svg" viewBox="0 0 480 90" preserveAspectRatio="none">
+            <defs>
+              <linearGradient id="chartGrad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#10B981" stop-opacity=".35"/>
+                <stop offset="100%" stop-color="#10B981" stop-opacity="0"/>
+              </linearGradient>
+            </defs>
+            <path d="M0,80 C40,75 60,65 90,55 C120,45 140,50 170,38 C200,26 220,30 250,20 C280,10 310,16 340,8 C370,0 400,4 430,2 L480,0 L480,90 L0,90 Z" fill="url(#chartGrad)"/>
+            <path d="M0,80 C40,75 60,65 90,55 C120,45 140,50 170,38 C200,26 220,30 250,20 C280,10 310,16 340,8 C370,0 400,4 430,2 L480,0" fill="none" stroke="#10B981" stroke-width="2"/>
+          </svg>
+        </div>
+
+        <!-- Recent campaigns -->
+        <div class="recent-header">
+          <div class="recent-title">Recent Campaigns</div>
+          <div class="recent-all">View all →</div>
+        </div>
+        <div class="campaign-row">
+          <div><div class="camp-name">January Newsletter</div><div class="camp-meta">Sent Jan 14 · 8,420 recipients</div></div>
+          <div class="camp-stats">
+            <div><div class="camp-stat-val">31.2%</div><div class="camp-stat-lbl">Open</div></div>
+            <div><div class="camp-stat-val">4.8%</div><div class="camp-stat-lbl">Click</div></div>
+            <div><div class="camp-stat-val">$4,100</div><div class="camp-stat-lbl">Rev</div></div>
+          </div>
+        </div>
+        <div class="campaign-row">
+          <div><div class="camp-name">Winter Sale Announcement</div><div class="camp-meta">Sent Jan 3 · 8,420 recipients</div></div>
+          <div class="camp-stats">
+            <div><div class="camp-stat-val">38.6%</div><div class="camp-stat-lbl">Open</div></div>
+            <div><div class="camp-stat-val">6.2%</div><div class="camp-stat-lbl">Click</div></div>
+            <div><div class="camp-stat-val">$8,300</div><div class="camp-stat-lbl">Rev</div></div>
+          </div>
+        </div>
+        <div class="campaign-row">
+          <div><div class="camp-name">New Year Re-engagement</div><div class="camp-meta">Sent Jan 1 · 2,100 recipients</div></div>
+          <div class="camp-stats">
+            <div><div class="camp-stat-val">22.4%</div><div class="camp-stat-lbl">Open</div></div>
+            <div><div class="camp-stat-val">3.1%</div><div class="camp-stat-lbl">Click</div></div>
+            <div><div class="camp-stat-val">$1,800</div><div class="camp-stat-lbl">Rev</div></div>
+          </div>
+        </div>
+
+        <!-- Flow preview -->
+        <div class="flow-area">
+          <div class="flow-title">Active Flow: Welcome Series</div>
+          <div class="flow-nodes">
+            <div class="flow-node">
+              <div class="fn-circle trigger"><span>👋</span><div class="fn-active-dot"></div></div>
+              <div class="fn-label">Joined List</div>
+            </div>
+            <div class="flow-arrow">→</div>
+            <div class="flow-node">
+              <div class="fn-circle action"><span>✉️</span></div>
+              <div class="fn-label">Email 1: Welcome</div>
+            </div>
+            <div class="flow-arrow">→</div>
+            <div class="flow-node">
+              <div class="fn-circle condition"><span>⏰</span></div>
+              <div class="fn-label">Wait 2 days</div>
+            </div>
+            <div class="flow-arrow">→</div>
+            <div class="flow-node">
+              <div class="fn-circle action"><span>✉️</span></div>
+              <div class="fn-label">Email 2: Value</div>
+            </div>
+            <div class="flow-arrow">→</div>
+            <div class="flow-node">
+              <div class="fn-circle condition"><span>🔀</span></div>
+              <div class="fn-label">Opened?</div>
+            </div>
+            <div class="flow-arrow">→</div>
+            <div class="flow-node">
+              <div class="fn-circle action"><span>🎁</span></div>
+              <div class="fn-label">Email 3: Offer</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section id="process">
+  <div class="section-eyebrow anim-up">How it works</div>
+  <div class="section-title anim-up anim-delay-1">The process</div>
+  <div class="process-steps">
+    <div class="proc-step anim-up anim-delay-1">
+      <div class="proc-num n1">1</div>
+      <div class="proc-title">Discover</div>
+      <div class="proc-desc">We learn your business, audience, goals, and current email setup inside out.</div>
+    </div>
+    <div class="proc-step anim-up anim-delay-2">
+      <div class="proc-num n2">2</div>
+      <div class="proc-title">Strategy</div>
+      <div class="proc-desc">A clear roadmap — which emails to send, which flows to build, and in what order.</div>
+    </div>
+    <div class="proc-step anim-up anim-delay-3">
+      <div class="proc-num n3">3</div>
+      <div class="proc-title">Build</div>
+      <div class="proc-desc">Copy, setup, templates, and automations go live — coordinated with your team.</div>
+    </div>
+    <div class="proc-step anim-up anim-delay-4">
+      <div class="proc-num n4">4</div>
+      <div class="proc-title">Optimize</div>
+      <div class="proc-desc">Monthly reviews, A/B tests, and refinements so results keep improving.</div>
+    </div>
+  </div>
+</section>
+
+<!-- BOOKING -->
+<section id="booking">
+  <div class="booking-inner">
+    <div class="booking-eyebrow anim-up">Ready to start?</div>
+    <h2 class="booking-h2 anim-up anim-delay-1">Let's talk about your emails</h2>
+    <p class="booking-sub anim-up anim-delay-2">Book a free 30-minute call. No pitch, no pressure — just a conversation about what you need and how email can grow your revenue.</p>
+    <div class="booking-embed anim-up anim-delay-3">
+      <div class="embed-label">Booking widget</div>
+      <p class="embed-placeholder">
+        Your Calendly / Google Calendar / Notion Calendar widget goes here.<br><br>
+        To update the booking link, edit<br><code>src/config/site.config.ts</code> → <code>bookingUrl</code>
+      </p>
+    </div>
+    <button class="btn-primary" style="padding:16px 40px;font-size:1rem" onclick="window.open('https://calendly.com','_blank')">Book a call →</button>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="contact-wrap">
+    <div class="section-eyebrow anim-up">Send a message</div>
+    <div class="section-title anim-up anim-delay-1">Or drop me a line</div>
+    <p class="section-sub anim-up anim-delay-2">Fill this in and I'll get back to you within 24 hours.</p>
+
+    <div id="contactForm" class="anim-up anim-delay-3">
+      <div class="form-group">
+        <label class="form-label">Your name</label>
+        <input class="form-input" type="text" placeholder="Jane Smith" id="fname">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Email address</label>
+        <input class="form-input" type="email" placeholder="jane@company.com" id="femail">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Message</label>
+        <textarea class="form-input" placeholder="Tell me a bit about your business and what you're looking for..." id="fmessage"></textarea>
+      </div>
+      <button class="form-submit" onclick="submitForm()">Send message</button>
+    </div>
+
+    <div class="success-msg" id="successMsg">
+      <div class="success-icon">✅</div>
+      <div class="success-title">Message sent!</div>
+      <div class="success-sub">Thanks for reaching out. I'll be in touch within 24 hours.</div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">InboxAgency</div>
+  <div class="footer-links">
+    <a onclick="scrollTo('services')">Services</a>
+    <a onclick="scrollTo('process')">Process</a>
+    <a onclick="scrollTo('contact')">Contact</a>
+  </div>
+  <div class="footer-copy">© 2025 InboxAgency · hello@inboxagency.com</div>
+</footer>
+
+<script>
+// ── SMOOTH SCROLL ──
+function scrollTo(id){document.getElementById(id)?.scrollIntoView({behavior:'smooth',block:'start'})}
+
+// ── ANIMATED COUNTER ──
+let currentRev = 0;
+function animateCounter(el, from, to, duration) {
+  const start = performance.now();
+  function tick(now) {
+    const t = Math.min((now - start) / duration, 1);
+    const ease = 1 - Math.pow(1 - t, 3);
+    const val = Math.round(from + (to - from) * ease);
+    el.textContent = '$' + val.toLocaleString();
+    if (t < 1) requestAnimationFrame(tick);
+  }
+  requestAnimationFrame(tick);
+}
+
+// ── REVENUE STAGES ──
+// Edit these values to change the scroll-triggered revenue milestones
+const revenueStages = [
+  { sectionId: 'reveal',   value: 12400, barPct: 13 },
+  { sectionId: 'services', value: 12400, barPct: 26 },
+  { sectionId: 'why',      value: 48900, barPct: 55 },
+  { sectionId: 'klaviyo',  value: 48900, barPct: 70 },
+  { sectionId: 'booking',  value: 96200, barPct: 100 },
+];
+
+const revValue = document.getElementById('revValue');
+const revBar   = document.getElementById('revBar');
+const dashRev  = document.getElementById('dashRev');
+
+// ── INTERSECTION OBSERVER ──
+const obs = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      // animate-up elements
+      if (e.target.classList.contains('anim-up')) {
+        e.target.classList.add('in-view');
+      }
+      // revenue stages
+      const stage = revenueStages.find(s => s.sectionId === e.target.id);
+      if (stage && stage.value > currentRev) {
+        const prev = currentRev;
+        currentRev = stage.value;
+        animateCounter(revValue, prev, stage.value, 1400);
+        if (stage.sectionId === 'klaviyo') {
+          animateCounter(dashRev, 0, 96200, 1600);
+        }
+        revBar.style.width = stage.barPct + '%';
+      }
+    }
+  });
+}, { threshold: 0.15 });
+
+document.querySelectorAll('.anim-up').forEach(el => obs.observe(el));
+revenueStages.forEach(s => {
+  const el = document.getElementById(s.sectionId);
+  if (el) obs.observe(el);
+});
+
+// ── CONTACT FORM ──
+function submitForm() {
+  const n = document.getElementById('fname').value.trim();
+  const e = document.getElementById('femail').value.trim();
+  const m = document.getElementById('fmessage').value.trim();
+  if (!n || !e || !m) { alert('Please fill in all fields.'); return; }
+  document.getElementById('contactForm').style.display = 'none';
+  document.getElementById('successMsg').classList.add('show');
+}
+
+// ── PARALLAX (subtle) ──
+let ticking = false;
+window.addEventListener('scroll', () => {
+  if (!ticking) {
+    requestAnimationFrame(() => {
+      const y = window.scrollY;
+      document.querySelectorAll('.fc').forEach((el, i) => {
+        const speed = [0.04, 0.06, 0.03][i] || 0.04;
+        el.style.transform += ` translateY(${y * speed}px)`;
+      });
+      ticking = false;
+    });
+    ticking = true;
+  }
+});
+</script>
+</body>
+</html>

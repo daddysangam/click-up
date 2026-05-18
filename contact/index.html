@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Book a Call — InboxAgency</title>
+<meta name="description" content="Book a free 30-minute call to talk about your email program. No pitch, no pressure.">
+<meta name="theme-color" content="#0F172A">
+<meta property="og:title" content="Book a Call — InboxAgency">
+<meta property="og:description" content="Book a free 30-minute call to talk about your email program. No pitch, no pressure.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://inboxagency.com/contact/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Book a Call — InboxAgency">
+<meta name="twitter:description" content="Book a free 30-minute call to talk about your email program. No pitch, no pressure.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📬</text></svg>">
+<link rel="stylesheet" href="../styles.css">
+<style>
+.page-hero {
+  min-height: 44vh; display: flex; align-items: center;
+  padding: 140px 48px 60px;
+  background:
+    radial-gradient(ellipse 70% 50% at 50% 0%, rgba(6,78,59,.35) 0%, transparent 70%),
+    linear-gradient(180deg, var(--bg-deep) 0%, var(--bg) 100%);
+}
+.page-hero-inner { max-width: 680px; }
+.page-hero h1 { font-size: clamp(2rem, 4vw, 3rem); font-weight: 900; letter-spacing: -1.5px; margin-bottom: 18px; }
+.page-hero h1 span { color: var(--em); }
+.page-hero p { color: var(--muted); font-size: 1rem; line-height: 1.7; max-width: 520px; }
+
+.contact-grid {
+  display: grid; grid-template-columns: 1.1fr 1fr; gap: 48px; align-items: start;
+}
+.contact-left { }
+.booking-card {
+  background: linear-gradient(135deg, var(--bg-card) 0%, var(--bg-card2) 100%);
+  border: 1px solid var(--border); border-radius: 18px; padding: 40px;
+  margin-bottom: 20px;
+}
+.what-to-expect { list-style: none; display: flex; flex-direction: column; gap: 16px; margin: 28px 0; }
+.what-to-expect li { display: flex; gap: 14px; align-items: flex-start; }
+.expect-icon { width: 36px; height: 36px; border-radius: 9px; background: var(--em-dim); border: 1px solid rgba(16,185,129,.25); display: flex; align-items: center; justify-content: center; font-size: 1rem; flex-shrink: 0; }
+.expect-title { font-size: .88rem; font-weight: 700; margin-bottom: 2px; }
+.expect-desc { font-size: .8rem; color: var(--dim); line-height: 1.5; }
+
+.form-card {
+  background: var(--bg-card2); border: 1px solid var(--border);
+  border-radius: 18px; padding: 36px;
+}
+.success-msg {
+  display: none; text-align: center; padding: 32px;
+  background: var(--em-dim); border: 1px solid rgba(16,185,129,.3);
+  border-radius: 14px;
+}
+.success-msg.show { display: block; }
+.success-icon { font-size: 2.2rem; margin-bottom: 12px; }
+.success-title { font-size: 1.1rem; font-weight: 700; margin-bottom: 6px; }
+.success-sub { font-size: .85rem; color: var(--muted); }
+
+@media (max-width: 860px) {
+  .contact-grid { grid-template-columns: 1fr; }
+  .page-hero { padding: 120px 24px 60px; }
+}
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <a class="nav-logo" href="/">InboxAgency</a>
+  <div class="nav-links">
+    <a href="/services/">Services</a>
+    <a href="/why-us/">Why us</a>
+    <a href="/klaviyo-growth-engine/">Klaviyo engine</a>
+    <a href="/process/">Process</a>
+    <a href="/contact/" class="active">Contact</a>
+    <button class="nav-cta" data-book>Book a call</button>
+  </div>
+  <button class="nav-hamburger" aria-label="Open menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+<div class="nav-mobile">
+  <a href="/services/">Services</a>
+  <a href="/why-us/">Why us</a>
+  <a href="/klaviyo-growth-engine/">Klaviyo engine</a>
+  <a href="/process/">Process</a>
+  <a href="/contact/" class="active">Contact</a>
+  <button class="nav-cta" data-book>Book a call</button>
+</div>
+
+<section class="page-hero">
+  <div class="page-hero-inner">
+    <div class="eyebrow anim-up">Let's talk</div>
+    <h1 class="anim-up delay-1">Book a <span>free 30-minute call</span>.</h1>
+    <p class="anim-up delay-2">No pitch, no pressure. Just a conversation about your email setup, what's working, what isn't, and what a full Klaviyo program could do for your revenue.</p>
+  </div>
+</section>
+
+<section style="background:var(--bg)">
+  <div class="section-inner">
+    <div class="contact-grid">
+
+      <div>
+        <div class="booking-card anim-up">
+          <div class="eyebrow" style="margin-bottom:12px">On the call, we'll cover</div>
+          <ul class="what-to-expect">
+            <li>
+              <div class="expect-icon">🔍</div>
+              <div><div class="expect-title">Your current email setup</div><div class="expect-desc">We'll look at what you have in Klaviyo, what's live, and what's missing.</div></div>
+            </li>
+            <li>
+              <div class="expect-icon">💰</div>
+              <div><div class="expect-title">Revenue gaps</div><div class="expect-desc">Where abandoned carts, dormant customers, and missing flows are costing you right now.</div></div>
+            </li>
+            <li>
+              <div class="expect-icon">🗺️</div>
+              <div><div class="expect-title">A realistic plan</div><div class="expect-desc">What we'd build first, in what order, and what you could expect in the first 90 days.</div></div>
+            </li>
+            <li>
+              <div class="expect-icon">❓</div>
+              <div><div class="expect-title">Your questions answered</div><div class="expect-desc">Pricing, timelines, how we work, what we need from your team — whatever's on your mind.</div></div>
+            </li>
+          </ul>
+          <div class="booking-embed">
+            <div class="embed-label">Booking widget</div>
+            <p class="embed-placeholder">
+              Your Calendly, Cal.com, or Google Calendar booking embed goes here.<br><br>
+              To update the booking link, edit <code>config.js</code> → <code>bookingUrl</code>
+            </p>
+          </div>
+          <button class="btn-primary" data-book style="width:100%;justify-content:center;padding:15px">
+            Book a call on Calendly →
+          </button>
+          <p style="text-align:center;margin-top:12px;font-size:.75rem;color:var(--dim)">30 minutes · Free · No obligation</p>
+        </div>
+      </div>
+
+      <div>
+        <div class="form-card anim-up delay-1">
+          <div class="eyebrow" style="margin-bottom:8px">Prefer to send a message?</div>
+          <h3 style="font-size:1.1rem;font-weight:800;margin-bottom:8px">Drop us a line.</h3>
+          <p style="font-size:.85rem;color:var(--dim);margin-bottom:24px;line-height:1.6">We'll respond within 24 hours.</p>
+
+          <div id="contactForm">
+            <div class="form-group">
+              <label class="form-label">Your name</label>
+              <input class="form-input" type="text" placeholder="Jane Smith" id="fname" autocomplete="name">
+            </div>
+            <div class="form-group">
+              <label class="form-label">Email address</label>
+              <input class="form-input" type="email" placeholder="jane@brand.com" id="femail" autocomplete="email">
+            </div>
+            <div class="form-group">
+              <label class="form-label">Your store / brand</label>
+              <input class="form-input" type="text" placeholder="Brand name or URL" id="fbrand">
+            </div>
+            <div class="form-group">
+              <label class="form-label">What are you looking for?</label>
+              <textarea class="form-input" placeholder="Tell us about your email setup and what you'd like to improve..." id="fmessage"></textarea>
+            </div>
+            <button class="form-submit" onclick="submitForm()">Send message</button>
+          </div>
+
+          <div class="success-msg" id="successMsg">
+            <div class="success-icon">✅</div>
+            <div class="success-title">Message sent!</div>
+            <div class="success-sub">Thanks for reaching out. We'll be in touch within 24 hours.</div>
+          </div>
+        </div>
+
+        <div style="margin-top:16px;background:var(--bg-card2);border:1px solid var(--border);border-radius:14px;padding:20px 22px" class="anim-up delay-2">
+          <div style="font-size:.72rem;font-weight:700;color:var(--dim);text-transform:uppercase;letter-spacing:.08em;margin-bottom:10px">Direct contact</div>
+          <a href="mailto:hello@inboxagency.com" style="display:flex;align-items:center;gap:10px;font-size:.88rem;color:var(--muted);text-decoration:none;transition:color .2s" onmouseover="this.style.color='var(--text)'" onmouseout="this.style.color='var(--muted)'">
+            <span style="color:var(--em)">✉️</span>
+            hello@inboxagency.com
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <a class="footer-logo" href="/">InboxAgency</a>
+  <div class="footer-links">
+    <a href="/services/">Services</a>
+    <a href="/why-us/">Why us</a>
+    <a href="/process/">Process</a>
+    <a href="/contact/">Contact</a>
+  </div>
+  <div class="footer-copy">© 2025 InboxAgency · hello@inboxagency.com</div>
+</footer>
+
+<div class="popup-overlay" id="exitIntentOverlay" role="dialog" aria-modal="true">
+  <div class="popup-box">
+    <button class="popup-close" aria-label="Close">✕</button>
+    <div class="popup-icon">🛑</div>
+    <div class="popup-headline">Are you sure you don't want to increase your email revenue?</div>
+    <div class="popup-body">Your visitors are leaving, carts are being abandoned, and buyers are waiting for the right message. Let's fix the emails that should already be working for you.</div>
+    <button class="btn-primary popup-cta" style="width:100%">Book a call</button>
+    <button class="popup-dismiss">I'll keep losing revenue</button>
+  </div>
+</div>
+
+<script src="../config.js"></script>
+<script src="../app.js"></script>
+<script>
+function submitForm() {
+  const n = document.getElementById('fname').value.trim();
+  const e = document.getElementById('femail').value.trim();
+  const m = document.getElementById('fmessage').value.trim();
+  if (!n || !e || !m) { alert('Please fill in your name, email, and message.'); return; }
+  document.getElementById('contactForm').style.display = 'none';
+  document.getElementById('successMsg').classList.add('show');
+}
+</script>
+</body>
+</html>

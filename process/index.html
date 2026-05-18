@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Process — InboxAgency</title>
+<meta name="description" content="How InboxAgency onboards and builds your email program: discovery, strategy, build, and ongoing optimization.">
+<meta name="theme-color" content="#0F172A">
+<meta property="og:title" content="The Process — InboxAgency">
+<meta property="og:description" content="How InboxAgency onboards and builds your email program: discovery, strategy, build, and ongoing optimization.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://inboxagency.com/process/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="The Process — InboxAgency">
+<meta name="twitter:description" content="How InboxAgency onboards and builds your email program: discovery, strategy, build, and ongoing optimization.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📬</text></svg>">
+<link rel="stylesheet" href="../styles.css">
+<style>
+.page-hero {
+  min-height: 48vh; display: flex; align-items: center;
+  padding: 140px 48px 80px;
+  background:
+    radial-gradient(ellipse 70% 50% at 50% 0%, rgba(16,185,129,.08) 0%, transparent 70%),
+    linear-gradient(180deg, var(--bg-deep) 0%, var(--bg) 100%);
+}
+.page-hero-inner { max-width: 680px; }
+.page-hero h1 { font-size: clamp(2rem, 4vw, 3rem); font-weight: 900; letter-spacing: -1.5px; margin-bottom: 18px; }
+.page-hero h1 span { color: var(--em); }
+.page-hero p { color: var(--muted); font-size: 1rem; line-height: 1.7; max-width: 520px; }
+
+.process-big {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 48px; margin-bottom: 60px;
+  align-items: start;
+}
+.proc-detail {
+  background: linear-gradient(135deg, var(--bg-card) 0%, var(--bg-card2) 100%);
+  border: 1px solid var(--border); border-radius: 18px; padding: 32px;
+  height: 100%;
+}
+.proc-detail-num {
+  width: 52px; height: 52px; border-radius: 50%; border: 2px solid;
+  display: flex; align-items: center; justify-content: center;
+  font-weight: 900; font-size: 1rem; margin-bottom: 20px;
+}
+.proc-detail-num.n1 { background: var(--em); color: #081a10; border-color: var(--em); box-shadow: 0 0 24px var(--em-glow); }
+.proc-detail-num.n2, .proc-detail-num.n3, .proc-detail-num.n4 { background: var(--bg-card); color: var(--text); border-color: var(--border); }
+.proc-detail-title { font-size: 1.15rem; font-weight: 800; margin-bottom: 10px; }
+.proc-detail-desc { font-size: .88rem; color: var(--muted); line-height: 1.65; margin-bottom: 16px; }
+.proc-detail-list { list-style: none; display: flex; flex-direction: column; gap: 7px; }
+.proc-detail-list li { display: flex; gap: 8px; font-size: .83rem; color: var(--dim); }
+.proc-detail-list li::before { content: '→'; color: var(--em); flex-shrink: 0; }
+.proc-detail-timeline {
+  margin-top: 16px; background: var(--bg-deep); border: 1px solid var(--border);
+  border-radius: 8px; padding: 10px 14px;
+  font-size: .75rem; color: var(--dim);
+}
+.proc-detail-timeline strong { color: var(--em); }
+
+.faq-item {
+  border-bottom: 1px solid var(--border); padding: 22px 0;
+}
+.faq-q { font-size: .95rem; font-weight: 700; margin-bottom: 10px; }
+.faq-a { font-size: .87rem; color: var(--muted); line-height: 1.65; }
+
+@media (max-width: 760px) {
+  .process-big { grid-template-columns: 1fr; }
+  .page-hero { padding: 120px 24px 60px; }
+}
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <a class="nav-logo" href="/">InboxAgency</a>
+  <div class="nav-links">
+    <a href="/services/">Services</a>
+    <a href="/why-us/">Why us</a>
+    <a href="/klaviyo-growth-engine/">Klaviyo engine</a>
+    <a href="/process/" class="active">Process</a>
+    <a href="/contact/">Contact</a>
+    <button class="nav-cta" data-book>Book a call</button>
+  </div>
+  <button class="nav-hamburger" aria-label="Open menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+<div class="nav-mobile">
+  <a href="/services/">Services</a>
+  <a href="/why-us/">Why us</a>
+  <a href="/klaviyo-growth-engine/">Klaviyo engine</a>
+  <a href="/process/" class="active">Process</a>
+  <a href="/contact/">Contact</a>
+  <button class="nav-cta" data-book>Book a call</button>
+</div>
+
+<section class="page-hero">
+  <div class="page-hero-inner">
+    <div class="eyebrow anim-up">How it works</div>
+    <h1 class="anim-up delay-1">A <span>clear process</span> from first call to ongoing results.</h1>
+    <p class="anim-up delay-2">No mystery. No "trust the process." A structured four-phase program that gets your email working in weeks — and compounding over months.</p>
+  </div>
+</section>
+
+<section style="background:var(--bg)">
+  <div class="section-inner">
+
+    <div class="process-big">
+      <div class="proc-detail anim-up">
+        <div class="proc-detail-num n1">1</div>
+        <div class="proc-detail-title">Discover</div>
+        <div class="proc-detail-desc">Before we touch a template or write a subject line, we learn your business inside out. Your products, your customers, your current Klaviyo setup, and where revenue is being left on the table.</div>
+        <ul class="proc-detail-list">
+          <li>Full Klaviyo audit (flows, lists, segments, deliverability)</li>
+          <li>Customer journey mapping</li>
+          <li>Revenue attribution analysis</li>
+          <li>Competitor email teardowns</li>
+          <li>Brand voice and content review</li>
+        </ul>
+        <div class="proc-detail-timeline">Timeline: <strong>Week 1–2</strong></div>
+      </div>
+      <div class="proc-detail anim-up delay-1">
+        <div class="proc-detail-num n2">2</div>
+        <div class="proc-detail-title">Strategy</div>
+        <div class="proc-detail-desc">A clear email roadmap: which flows to build first, which campaigns to prioritize, which segments to create, and how to sequence everything for maximum early impact.</div>
+        <ul class="proc-detail-list">
+          <li>90-day email calendar</li>
+          <li>Flow priority matrix</li>
+          <li>Segmentation architecture</li>
+          <li>Deliverability improvement plan</li>
+          <li>List growth strategy</li>
+        </ul>
+        <div class="proc-detail-timeline">Timeline: <strong>Week 2–3</strong></div>
+      </div>
+      <div class="proc-detail anim-up delay-2">
+        <div class="proc-detail-num n3">3</div>
+        <div class="proc-detail-title">Build</div>
+        <div class="proc-detail-desc">Copy, design, setup, and QA. Flows go live. Campaigns go out. Segments get built. Deliverability gets fixed. Everything is coordinated so there's no lag between approval and execution.</div>
+        <ul class="proc-detail-list">
+          <li>Welcome series live in week 4</li>
+          <li>Abandoned cart flow setup</li>
+          <li>Post-purchase sequence built</li>
+          <li>Popup opt-in designed and tested</li>
+          <li>Deliverability baseline established</li>
+        </ul>
+        <div class="proc-detail-timeline">Timeline: <strong>Week 3–6</strong></div>
+      </div>
+      <div class="proc-detail anim-up delay-3">
+        <div class="proc-detail-num n4">4</div>
+        <div class="proc-detail-title">Optimize</div>
+        <div class="proc-detail-desc">Monthly reviews, A/B tests, flow performance analysis, and strategy updates. The longer we run, the better the data — and the better the results.</div>
+        <ul class="proc-detail-list">
+          <li>Monthly strategy & reporting call</li>
+          <li>A/B test roadmap updated monthly</li>
+          <li>Segment refinement each cycle</li>
+          <li>New flow builds as roadmap progresses</li>
+          <li>Deliverability health check quarterly</li>
+        </ul>
+        <div class="proc-detail-timeline">Timeline: <strong>Ongoing from month 2</strong></div>
+      </div>
+    </div>
+
+    <div style="background:var(--bg-card2);border:1px solid var(--border);border-radius:18px;padding:40px;margin-bottom:60px" class="anim-up">
+      <div class="eyebrow" style="margin-bottom:8px">What to expect in the first 90 days</div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;margin-top:24px">
+        <div style="padding:18px;background:var(--bg-card);border:1px solid var(--border);border-radius:12px">
+          <div style="font-size:.72rem;color:var(--dim);text-transform:uppercase;letter-spacing:.08em;margin-bottom:8px">Month 1</div>
+          <div style="font-size:.88rem;font-weight:700;margin-bottom:6px">Foundation built</div>
+          <div style="font-size:.8rem;color:var(--dim)">Welcome flow live. Cart recovery running. Deliverability audited. First campaigns out.</div>
+        </div>
+        <div style="padding:18px;background:var(--bg-card);border:1px solid var(--border);border-radius:12px">
+          <div style="font-size:.72rem;color:var(--dim);text-transform:uppercase;letter-spacing:.08em;margin-bottom:8px">Month 2</div>
+          <div style="font-size:.88rem;font-weight:700;margin-bottom:6px">Data comes in</div>
+          <div style="font-size:.8rem;color:var(--dim)">First revenue attribution report. A/B test results. Segmentation refined. Win-back started.</div>
+        </div>
+        <div style="padding:18px;background:var(--bg-card);border:1px solid var(--border);border-radius:12px">
+          <div style="font-size:.72rem;color:var(--dim);text-transform:uppercase;letter-spacing:.08em;margin-bottom:8px">Month 3</div>
+          <div style="font-size:.88rem;font-weight:700;margin-bottom:6px">Revenue compounds</div>
+          <div style="font-size:.8rem;color:var(--dim)">Flows maturing. Tests producing winners. LTV tracking underway. Full system running.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="eyebrow anim-up" style="text-align:center">Common questions</div>
+    <h2 class="section-title anim-up delay-1" style="text-align:center;max-width:520px;margin:0 auto 40px">What brands ask before they start.</h2>
+
+    <div style="max-width:720px;margin:0 auto" class="anim-up delay-2">
+      <div class="faq-item">
+        <div class="faq-q">How long before we see results?</div>
+        <div class="faq-a">Flows can generate revenue within the first week. Campaign performance improves over the first 2–3 sends as we learn your list. Most brands see measurable LTV and total email revenue improvement within 60 days.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">Do you need access to our Klaviyo account?</div>
+        <div class="faq-a">Yes — we'll need collaborator access (view + edit). We never change billing or owner details, and you keep full ownership. We walk you through the access grant on the first call.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">Do you work with brands on other email platforms?</div>
+        <div class="faq-a">We're Klaviyo-specialized. If you're on another platform, we may be able to help with migration to Klaviyo — book a call and we'll discuss what makes sense.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">How do you handle copywriting and design?</div>
+        <div class="faq-a">We handle copy and work with your design team or handle design coordination on your behalf. All templates are reviewed and QA'd before sending.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">What kind of reporting do we get?</div>
+        <div class="faq-a">Monthly performance reports covering: total email revenue, flow revenue, campaign revenue, open and click rates, list health, and the next month's roadmap. Plus shared Klaviyo access so you can check anytime.</div>
+      </div>
+    </div>
+
+    <div style="text-align:center;margin-top:60px" class="anim-up">
+      <button class="btn-primary" data-book style="padding:16px 40px;font-size:1rem">Book a free call →</button>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <a class="footer-logo" href="/">InboxAgency</a>
+  <div class="footer-links">
+    <a href="/services/">Services</a>
+    <a href="/why-us/">Why us</a>
+    <a href="/process/">Process</a>
+    <a href="/contact/">Contact</a>
+  </div>
+  <div class="footer-copy">© 2025 InboxAgency · hello@inboxagency.com</div>
+</footer>
+
+<div class="popup-overlay" id="exitIntentOverlay" role="dialog" aria-modal="true">
+  <div class="popup-box">
+    <button class="popup-close" aria-label="Close">✕</button>
+    <div class="popup-icon">🛑</div>
+    <div class="popup-headline">Are you sure you don't want to increase your email revenue?</div>
+    <div class="popup-body">Your visitors are leaving, carts are being abandoned, and buyers are waiting for the right message. Let's fix the emails that should already be working for you.</div>
+    <button class="btn-primary popup-cta" style="width:100%">Book a call</button>
+    <button class="popup-dismiss">I'll keep losing revenue</button>
+  </div>
+</div>
+
+<script src="../config.js"></script>
+<script src="../app.js"></script>
+</body>
+</html>
